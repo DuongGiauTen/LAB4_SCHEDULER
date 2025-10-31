@@ -90,7 +90,7 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  HAL_TIM_Base_Start_IT(&htim2);
+
   // Initialize scheduler
   SCH_Init();
   //         ============== ADD TASKS =============
@@ -99,18 +99,20 @@ int main(void)
     SCH_Add_Task(Task_LED1, 0, 500 / TIMER_TICK_MS);
 
     // TASKS 2: 1s = 1000ms = 100 ticks
-    SCH_Add_Task(Task_LED2, 0, 1000 / TIMER_TICK_MS);
+    SCH_Add_Task(Task_LED2, 0, 500 / TIMER_TICK_MS);
 
     // TASKS 3: 1.5s = 1500ms = 150 ticks
-    SCH_Add_Task(Task_LED3, 0, 1500 / TIMER_TICK_MS);
+    SCH_Add_Task(Task_LED3, 0, 500 / TIMER_TICK_MS);
 
     // TASKS 4: 2s = 2000ms = 200 ticks
-    SCH_Add_Task(Task_LED4, 0, 2000 / TIMER_TICK_MS);
+    SCH_Add_Task(Task_LED4, 0, 500 / TIMER_TICK_MS);
 
     // TASKS 5: 2.5s = 2500ms = 250 ticks
-    SCH_Add_Task(Task_LED5, 0, 2500 / TIMER_TICK_MS);
+    SCH_Add_Task(Task_LED5, 0, 500 / TIMER_TICK_MS);
 
     //      ============= END ADD TASKS ===========
+
+    HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 
   /* Infinite loop */
